@@ -1,6 +1,7 @@
 node_modules/
 dist/
 out/
+*.tsbuildinfo
 release/
 .env
 .env.*
@@ -11,3 +12,4 @@ Thumbs.db
 coverage/
 playwright-report/
 test-results/
+out/

@@ -1,41 +1,73 @@
-# Nova IDE
+# Mini IDE
 
-A VS Code-style desktop IDE built with Electron and Monaco Editor.
+Mini IDE is a cross-platform desktop code editor built with Electron, React,
+TypeScript, Zustand, and Monaco.
 
-## Run
+Repository: [github.com/AnveshSirra/mini-ide](https://github.com/AnveshSirra/mini-ide)
+
+> **Development status:** The project is being implemented milestone by
+> milestone against [SRS.md](./SRS.md). M0 establishes the typed, secure
+> foundation and preserves opening a folder, browsing files, editing tabs, and
+> saving. Features assigned to later milestones are not implied to be
+> implemented yet.
+
+## Run from source
+
+Requirements: Node.js 22+ and npm.
 
 ```bash
-npm install
-npm start
+npm ci
+npm run dev
 ```
 
-## Features
-- Open local folders and browse a lazy-loaded file explorer
-- Create files and folders, open text files, and save with Ctrl+S / Cmd+S
-- Monaco editing with syntax highlighting, IntelliSense, minimap, find/replace, and multi-cursor support
-- Tabs with unsaved-change indicators
-- Workspace text search
-- Integrated terminal with command history and persistent folder context
-- Dedicated Terminal, Problems, Output, and Ports bottom panels
-- 30 selectable editor themes and built-in Monaco language support
-- AI chat using a user-configured OpenAI-compatible endpoint; the API key is kept in memory and workspace files are not included automatically
-- Activity bar, status bar, dark theme, and application menu
+## M0 development checks
 
-## AI chat setup
+```bash
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
 
-Open the Chat view, select the settings gear, then enter an OpenAI-compatible API base URL, model name, and API key. Remote endpoints must use HTTPS. The key is only kept in memory for the current app session. Chat messages are sent to the configured endpoint when you submit them; workspace files are not attached automatically.
+The Electron Playwright smoke test exercises the actual desktop app and
+temporarily creates its own workspace fixture.
 
-## Extensions
+## M0 foundation
 
-Nova includes Monaco's built-in language editing features and lists the supported language families in the Extensions view. It can link to Open VSX for discovery, but it does not yet host or install VS Code extension packages.
+- Native open-folder dialog and lazy-loaded workspace explorer
+- Monaco editing with language detection, tabs, dirty markers, and save
+- Strict TypeScript; React UI with Zustand state
+- Sandboxed Electron window, context-isolated preload, strict Content Security
+  Policy, and Zod-validated workspace-limited IPC
+- Vitest service tests, Playwright Electron E2E smoke test, ESLint, Prettier,
+  Husky/commitlint, and GitHub Actions CI
 
-## Structure
+## Project layout
 
 ```text
-main.js            Electron process, menus, file-system IPC, search, and terminal
-preload.js         Secure context bridge for renderer-to-main communication
-renderer/
-  index.html       IDE layout
-  styles.css       VS Code-inspired dark theme
-  renderer.js      Monaco, tabs, explorer, search, and terminal behavior
+src/
+  main/       Electron main process and workspace services
+  preload/    Typed, context-isolated API bridge
+  renderer/   React workbench and Monaco editor
+  shared/     IPC schemas and API types
+tests/e2e/    Playwright desktop flow
+docs/         Decisions, milestone plans, and daily log
 ```
+
+## Keyboard shortcuts
+
+| Shortcut           | Action               |
+| ------------------ | -------------------- |
+| `Ctrl+S` / `Cmd+S` | Save the active file |
+
+More shortcuts will be added with the milestones that implement their commands.
+
+## Screenshots
+
+Screenshots will be added as the workbench milestones are completed.
+
+## License
+
+Mini IDE is distributed under the MIT License. See [LICENSE](./LICENSE).
