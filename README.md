@@ -13,7 +13,7 @@ Repository: [github.com/AnveshSirra/mini-ide](https://github.com/AnveshSirra/min
 
 ## Run from source
 
-Requirements: Node.js 22+ and npm.
+Requirements: Node.js 22.18+ and npm.
 
 ```bash
 npm ci
