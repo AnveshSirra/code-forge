@@ -1,0 +1,15 @@
+{
+  "name": "mini-ide",
+  "version": "0.1.0",
+  "description": "A minimal VS Code-style IDE built with Electron and Monaco",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "monaco-editor": "0.52.2"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

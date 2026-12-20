@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova IDE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <nav id="activity-bar" aria-label="Primary">
+      <button class="activity active" data-panel="explorer" title="Explorer" aria-label="Explorer">▦</button>
+      <button class="activity" data-panel="search" title="Search" aria-label="Search">⌕</button>
+      <button class="activity" data-panel="git" title="Source Control" aria-label="Source Control">⑂</button>
+      <button class="activity" data-panel="extensions" title="Extensions" aria-label="Extensions">▧</button>
+      <button class="activity" data-panel="chat" title="AI Chat" aria-label="AI Chat">✦</button>
+      <button class="activity bottom" id="open-folder" title="Open Folder" aria-label="Open Folder">⌂</button>
+    </nav>
+
+    <aside id="sidebar">
+      <div class="panel-view active" id="explorer-panel">
+        <div class="side-head">
+          <span>EXPLORER</span>
+          <div class="head-actions">
+            <button id="new-file" title="New File" aria-label="New File">＋</button>
+            <button id="new-folder" title="New Folder" aria-label="New Folder">▣</button>
+          </div>
+        </div>
+        <div class="folder-head"><span id="folder-name">NO FOLDER OPEN</span></div>
+        <div id="tree"></div>
+      </div>
+      <div class="panel-view" id="search-panel">
+        <div class="side-head"><span>SEARCH</span></div>
+        <div class="search-box"><input id="search-input" type="search" placeholder="Search workspace" /><span id="search-count"></span></div>
+        <div id="search-results"></div>
+      </div>
+      <div class="panel-view" id="git-panel">
+        <div class="side-head"><span>SOURCE CONTROL</span></div>
+        <div id="git-message">Open a folder to use source control.</div>
+      </div>
+      <div class="panel-view" id="extensions-panel">
+        <div class="side-head"><span>EXTENSIONS</span></div>
+        <div class="extension-note">Built-in language support from Monaco Editor</div>
+        <div id="extension-list"></div>
+        <button id="open-marketplace">Browse Open VSX Marketplace</button>
+        <div class="extension-note">VS Code extensions need a compatible extension host; Nova does not install or run VS Code extension packages yet.</div>
+      </div>
+      <div class="panel-view" id="chat-panel">
+        <div class="side-head"><span>CHAT</span><button id="chat-settings" title="Configure AI provider">⚙</button></div>
+        <div id="chat-transcript" aria-live="polite">
+          <div class="chat-welcome"><strong>Nova Assistant</strong><p>Connect an OpenAI-compatible model to start chatting. Your workspace files are never sent automatically.</p></div>
+        </div>
+        <form id="chat-form">
+          <textarea id="chat-input" rows="3" placeholder="Ask a question..." aria-label="Message Nova Assistant"></textarea>
+          <div class="chat-actions"><span id="chat-status">Not configured</span><button type="submit" id="chat-send">Send</button></div>
+        </form>
+      </div>
+    </aside>
+
+    <main id="workbench">
+      <div id="titlebar"><span id="title-folder">Nova IDE</span></div>
+      <div id="tabs" role="tablist"></div>
+      <div id="editor-area">
+        <div id="editor-host"></div>
+        <div id="empty">
+          <div class="empty-mark">N</div>
+          <h1>Nova IDE</h1>
+          <p>Open a folder to start building.</p>
+          <button id="empty-open">Open Folder</button>
+        </div>
+      </div>
+      <section id="bottom-panel" hidden>
+        <div class="bottom-tabs">
+          <button class="bottom-tab active" data-bottom="terminal">TERMINAL</button>
+          <button class="bottom-tab" data-bottom="problems">PROBLEMS <span id="problem-count"></span></button>
+          <button class="bottom-tab" data-bottom="output">OUTPUT</button>
+          <button class="bottom-tab" data-bottom="ports">PORTS</button>
+          <button id="clear-terminal">Clear</button>
+          <button id="close-bottom" aria-label="Close panel">×</button>
+        </div>
+        <div class="bottom-view active" id="terminal-view">
+          <div id="terminal-output" role="log"></div>
+          <div class="terminal-input"><span id="terminal-prompt">&gt;</span><input id="terminal-command" autocomplete="off" spellcheck="false" /></div>
+        </div>
+        <div class="bottom-view" id="problems-view"><div id="problems-list" class="empty-panel">No problems detected in open files.</div></div>
+        <div class="bottom-view" id="output-view"><div id="output-log" role="log"></div></div>
+        <div class="bottom-view" id="ports-view"><div id="ports-list" class="empty-panel">No forwarded ports detected. Start a dev server in the terminal.</div></div>
+      </section>
+      <button id="bottom-toggle" title="Show panel">☰</button>
+    </main>
+  </div>
+  <div id="statusbar"><span id="status-branch">● Nova</span><button id="status-problems">⚠ <span id="status-problem-count">0</span></button><button id="status-terminal">Terminal</button><span id="status-position">Ln 1, Col 1</span><select id="theme-picker" aria-label="Editor color theme"></select><span id="status-language">Plain Text</span></div>
+
+  <script src="../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
