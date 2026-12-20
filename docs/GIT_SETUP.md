@@ -1,14 +1,19 @@
 # Git setup
 
-GitHub CLI was not available when this file was written. To publish this
-repository:
+GitHub CLI was not available when this file was written. The `origin` remote is
+configured as `https://github.com/AnveshSirra/mini-ide.git`. The first
+non-interactive push returned `Repository not found`; create that GitHub
+repository or confirm access is granted, then publish the feature branch:
 
-The intended remote is `https://github.com/AnveshSirra/mini-ide.git`. To publish
-the current feature branch and open a pull request:
+```powershell
+git push -u origin feat/m0-foundation
+```
+
+If `origin` is not configured in a fresh clone:
 
 ```powershell
 git remote add origin https://github.com/AnveshSirra/mini-ide.git
-git push -u origin HEAD
+git push -u origin feat/m0-foundation
 ```
 
 Create the repository on GitHub first if it does not exist. To publish the
