@@ -70,7 +70,7 @@ export class WorkspaceService {
       if (!allowNewFile || !isNodeError(error) || error.code !== 'ENOENT') throw error
       const parent = await fs.realpath(path.dirname(candidate))
       if (!isPathInside(root, parent))
-        throw new Error('File access is limited to the open workspace.')
+        throw new Error('File access is limited to the open workspace.', { cause: error })
       return path.join(parent, path.basename(candidate))
     }
   }
