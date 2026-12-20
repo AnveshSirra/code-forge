@@ -1,6 +1,6 @@
 {
   "name": "mini-ide",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A cross-platform desktop IDE built with Electron, React and Monaco",
   "private": true,
   "license": "MIT",
